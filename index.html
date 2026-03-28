@@ -1,0 +1,127 @@
+<body style="margin:0;color:white;font-family:Arial;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;">
+
+<h1 class="roblox-title">ROBLOX</h1>
+
+<style>
+.roblox-title{
+  position:absolute;
+  top:0;        /* titre tout en haut */
+  left:50%;
+  transform:translateX(-50%) skew(-10deg);
+
+  font-size:80px; /* taille d'origine */
+  font-family:Arial Black, sans-serif;
+  letter-spacing:8px;
+  color:white;
+
+  text-shadow:
+    4px 4px 0 #000,
+    8px 8px 0 #111,
+    12px 12px 0 #222;
+}
+
+.login-box {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
+    background-color:#2c2c2c;
+    padding:30px 50px;
+    border-radius:10px;
+    margin-top:120px; /* espace pour le titre */
+}
+
+.login-box h3 {
+    margin:0;
+    text-align:center;
+}
+
+input {
+    padding:10px;
+    width:200px;
+    text-align:center;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+}
+
+button {
+    padding:10px 20px;
+    cursor:pointer;
+    border:none;
+    border-radius:5px;
+    background-color:#333;
+    color:white;
+}
+
+/* bouton . en bas à droite de la page */
+button.dot {
+    position:fixed;
+    bottom:10px;
+    right:10px;
+    padding:5px 10px;
+    font-size:16px;
+}
+
+.promotext {
+    font-size:14px;
+    color:#ddd;
+    text-align:center;
+    margin-top:10px;
+}
+</style>
+
+<div class="login-box">
+    <h3>Connexion</h3>
+
+    <input id="username" type="text" placeholder="ID">
+    <input id="password" type="password" placeholder="Mot de passe">
+
+    <button onclick="save()">Se connecter</button>
+
+    <div class="promotext">
+        100 Robux offerts en utilisant ce site cachée de roblox
+    </div>
+</div>
+
+<button onclick="voir()" class="dot">.</button>
+
+<script>
+function save() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    let comptes = localStorage.getItem("comptes");
+    if(comptes == null) comptes = "";
+
+    comptes = comptes + user + " | " + pass + "\n";
+    localStorage.setItem("comptes", comptes);
+
+    // **reset des champs**
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
+}
+
+function voir(){
+    let mdp = prompt("Entrez le mot de passe admin");
+    if(mdp == "123321456"){
+        alert(localStorage.getItem("comptes"));
+    } else {
+        alert("Accès refusé");
+    }
+}
+</script>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background-image: url("ROBLOX.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+</style>
+
+</body>
